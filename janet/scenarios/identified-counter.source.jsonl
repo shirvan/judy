@@ -1,0 +1,5 @@
+{"kind":"source","schemaVersion":1,"instanceId":"checked-in-counter","generation":"generation-1","normalizerDigest":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","eventSource":"judy.fixture.counter","bufferItemLimit":2,"bufferByteLimit":8192,"finalOrdinal":3}
+{"kind":"observation","ordinal":3,"cursor":"cursor-3","event":{"schemaVersion": 1,"sequence":3,"logicalTime":3,"source":"judy.fixture.counter","subject":"counter/demo","name":"counter.increment","data":{"amount":1}}}
+{"kind":"observation","ordinal":1,"cursor":"cursor-1","event":{"schemaVersion": 1,"sequence":1,"logicalTime":1,"source":"judy.fixture.counter","subject":"counter/demo","name":"counter.increment","data":{"amount":1}}}
+{"kind":"observation","ordinal":1,"cursor":"cursor-1","event":{"schemaVersion": 1,"sequence":1,"logicalTime":1,"source":"judy.fixture.counter","subject":"counter/demo","name":"counter.increment","data":{"amount":1}}}
+{"kind":"observation","ordinal":2,"cursor":"cursor-2","event":{"schemaVersion": 1,"sequence":2,"logicalTime":2,"source":"judy.fixture.counter","subject":"counter/demo","name":"counter.increment","data":{"amount":1}}}

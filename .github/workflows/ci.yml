@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Install native build dependencies
+        run: sudo apt-get update && sudo apt-get install --yes clang libclang-dev
+
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.96.1 --profile minimal --component clippy,rustfmt
+
+      - name: Install just
+        run: cargo +1.96.1 install just --version 1.40.0 --locked
+
+      - name: Install cargo-deny
+        run: cargo +1.96.1 install cargo-deny --version 0.19.9 --locked
+
+      - name: Install pinned Mermaid CLI
+        run: npm install --global @mermaid-js/mermaid-cli@11.12.0
+
+      - name: Judy CI gate
+        run: just ci
+
+      - name: Documentation integrity
+        run: just docs-check
+
+      - name: Documentation diagrams
+        run: just docs-diagrams
+
+      - name: Dependency policy
+        run: just supply-chain
+
+      - name: Release worker smoke test
+        run: |
+          cargo +1.96.1 build --locked --release -p judy
+          ./target/release/judy version

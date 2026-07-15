@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "judy.aws.conformance.v1",
+  "reviewedAt": "2026-07-14",
+  "service": {
+    "sdkId": "S3",
+    "serviceVersion": "2006-03-01",
+    "smithyLanguageVersion": "2.0",
+    "protocol": "aws.protocols#restXml",
+    "scope": "s3-bucket-lifecycle-initial"
+  },
+  "model": {
+    "repository": "https://github.com/aws/api-models-aws",
+    "commit": "56c1055a791ddd2c85cf079ce0d3efafbba642e0",
+    "path": "models/s3/service/2006-03-01/s3-2006-03-01.json",
+    "sha256": "41b2ec5934cd473302a20b1ab16bb1ff6c965886bb39642c6ef81c0e9f458109",
+    "url": "https://raw.githubusercontent.com/aws/api-models-aws/56c1055a791ddd2c85cf079ce0d3efafbba642e0/models/s3/service/2006-03-01/s3-2006-03-01.json"
+  },
+  "clientOracles": [
+    {
+      "name": "aws-sdk-go-v2-s3",
+      "version": "v1.96.4",
+      "sourceCommit": "38de242faf3a1397673276165379524b2d581a72",
+      "checksum": "h1:4ExZyubQ6LQQVuF2Qp9OsfEvsTdAWh5Gfwf6PgIdLdk=",
+      "role": "initial-go-client-projection"
+    },
+    {
+      "name": "smithy-go",
+      "version": "v1.27.1",
+      "checksum": "h1:4T340VFndXtADGF52gYa1POyL7s9E4Z1OeZ1hCscIw8=",
+      "role": "initial-go-protocol-runtime"
+    }
+  ],
+  "specifications": [
+    "https://smithy.io/2.0/spec/json-ast.html",
+    "https://smithy.io/2.0/spec/http-bindings.html",
+    "https://smithy.io/2.0/spec/protocol-traits.html",
+    "https://smithy.io/2.0/aws/aws-core.html",
+    "https://smithy.io/2.0/aws/protocols/aws-restxml-protocol.html",
+    "https://smithy.io/2.0/aws/customizations/s3-customizations.html",
+    "https://smithy.io/2.0/aws/aws-auth.html",
+    "https://smithy.io/2.0/aws/aws-endpoints-region.html",
+    "https://smithy.io/2.0/aws/aws-iam.html",
+    "https://smithy.io/2.0/additional-specs/rules-engine/specification.html",
+    "https://smithy.io/2.0/additional-specs/http-protocol-compliance-tests.html"
+  ],
+  "corroboratingSources": [
+    {
+      "name": "aws-sdk-go-v2-model-snapshot",
+      "url": "https://github.com/aws/aws-sdk-go-v2/blob/38de242faf3a1397673276165379524b2d581a72/codegen/sdk-codegen/aws-models/s3.json",
+      "role": "exact-model-projection-used-to-generate-the-pinned-go-client"
+    },
+    {
+      "name": "smithy-protocol-test-corpus",
+      "url": "https://github.com/smithy-lang/smithy/tree/main/smithy-protocol-tests",
+      "role": "protocol-fixture-source-must-be-pinned-before-execution"
+    },
+    {
+      "name": "botocore-s3-models",
+      "url": "https://github.com/boto/botocore/tree/develop/botocore/data/s3/2006-03-01",
+      "role": "second-generated-projection-must-be-pinned-before-execution"
+    },
+    {
+      "name": "s3-service-authorization-reference",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html",
+      "role": "iam-actions-resources-dependent-actions-and-condition-keys"
+    }
+  ],
+  "coverageDetail": "operation-bindings-and-declared-known-gaps; exhaustive-member-error-and-trait-normalization-not-yet-generated",
+  "operations": [
+    {
+      "name": "ListBuckets",
+      "shapeId": "com.amazonaws.s3#ListBuckets",
+      "method": "GET",
+      "pathStyleTarget": "/",
+      "modeledSuccessCode": 200,
+      "state": "unsupported",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html",
+      "knownGaps": ["durable-provider-operation-not-implemented"]
+    },
+    {
+      "name": "CreateBucket",
+      "shapeId": "com.amazonaws.s3#CreateBucket",
+      "method": "PUT",
+      "pathStyleTarget": "/{Bucket}",
+      "modeledSuccessCode": 200,
+      "state": "known-divergence",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html",
+      "knownGaps": [
+        "location-constraint-only-partially-validated",
+        "us-east-1-already-owned-semantics-diverge"
+      ]
+    },
+    {
+      "name": "HeadBucket",
+      "shapeId": "com.amazonaws.s3#HeadBucket",
+      "method": "HEAD",
+      "pathStyleTarget": "/{Bucket}",
+      "modeledSuccessCode": 200,
+      "state": "partial",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html",
+      "knownGaps": ["head-error-detail-is-not-live-compatible"]
+    },
+    {
+      "name": "ListObjectVersions",
+      "shapeId": "com.amazonaws.s3#ListObjectVersions",
+      "method": "GET",
+      "pathStyleTarget": "/{Bucket}?versions",
+      "modeledSuccessCode": 200,
+      "state": "partial",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html",
+      "knownGaps": ["empty-bucket-view-only-no-versions-delete-markers-or-pagination"]
+    },
+    {
+      "name": "ListObjectsV2",
+      "shapeId": "com.amazonaws.s3#ListObjectsV2",
+      "method": "GET",
+      "pathStyleTarget": "/{Bucket}?list-type=2",
+      "modeledSuccessCode": 200,
+      "state": "partial",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html",
+      "knownGaps": ["empty-bucket-view-only-no-objects-or-pagination"]
+    },
+    {
+      "name": "GetBucketLocation",
+      "shapeId": "com.amazonaws.s3#GetBucketLocation",
+      "method": "GET",
+      "pathStyleTarget": "/{Bucket}?location",
+      "modeledSuccessCode": 200,
+      "state": "partial",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html",
+      "knownGaps": []
+    },
+    {
+      "name": "GetBucketVersioning",
+      "shapeId": "com.amazonaws.s3#GetBucketVersioning",
+      "method": "GET",
+      "pathStyleTarget": "/{Bucket}?versioning",
+      "modeledSuccessCode": 200,
+      "state": "partial",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html",
+      "knownGaps": ["mfa-delete-output-not-modeled"]
+    },
+    {
+      "name": "PutBucketVersioning",
+      "shapeId": "com.amazonaws.s3#PutBucketVersioning",
+      "method": "PUT",
+      "pathStyleTarget": "/{Bucket}?versioning",
+      "modeledSuccessCode": 200,
+      "state": "known-divergence",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html",
+      "knownGaps": ["required-request-checksum-not-validated"]
+    },
+    {
+      "name": "GetBucketTagging",
+      "shapeId": "com.amazonaws.s3#GetBucketTagging",
+      "method": "GET",
+      "pathStyleTarget": "/{Bucket}?tagging",
+      "modeledSuccessCode": 200,
+      "state": "partial",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html",
+      "knownGaps": ["tag-constraints-partial"]
+    },
+    {
+      "name": "PutBucketTagging",
+      "shapeId": "com.amazonaws.s3#PutBucketTagging",
+      "method": "PUT",
+      "pathStyleTarget": "/{Bucket}?tagging",
+      "modeledSuccessCode": 200,
+      "state": "known-divergence",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html",
+      "knownGaps": ["required-request-checksum-not-validated", "tag-constraints-partial"]
+    },
+    {
+      "name": "DeleteBucketTagging",
+      "shapeId": "com.amazonaws.s3#DeleteBucketTagging",
+      "method": "DELETE",
+      "pathStyleTarget": "/{Bucket}?tagging",
+      "modeledSuccessCode": 204,
+      "state": "partial",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html",
+      "knownGaps": []
+    },
+    {
+      "name": "GetBucketEncryption",
+      "shapeId": "com.amazonaws.s3#GetBucketEncryption",
+      "method": "GET",
+      "pathStyleTarget": "/{Bucket}?encryption",
+      "modeledSuccessCode": 200,
+      "state": "known-divergence",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html",
+      "knownGaps": ["default-sse-s3-state-diverges"]
+    },
+    {
+      "name": "PutBucketEncryption",
+      "shapeId": "com.amazonaws.s3#PutBucketEncryption",
+      "method": "PUT",
+      "pathStyleTarget": "/{Bucket}?encryption",
+      "modeledSuccessCode": 200,
+      "state": "known-divergence",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html",
+      "knownGaps": ["required-request-checksum-not-validated"]
+    },
+    {
+      "name": "DeleteBucket",
+      "shapeId": "com.amazonaws.s3#DeleteBucket",
+      "method": "DELETE",
+      "pathStyleTarget": "/{Bucket}",
+      "modeledSuccessCode": 204,
+      "state": "partial",
+      "apiReference": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html",
+      "knownGaps": [
+        "empty-bucket-only-no-object-model",
+        "global-namespace-and-account-semantics-not-modeled"
+      ]
+    }
+  ],
+  "globalOmissions": [
+    "signature-validation",
+    "iam-policy-evaluation",
+    "full-endpoint-rules",
+    "virtual-host-routing",
+    "objects-and-multipart",
+    "acls-and-bucket-policies",
+    "account-and-global-bucket-namespace",
+    "complete-bucket-naming-validation",
+    "exhaustive-member-error-and-trait-coverage-manifest"
+  ]
+}

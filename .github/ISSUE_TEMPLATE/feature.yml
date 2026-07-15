@@ -1,0 +1,42 @@
+name: Feature proposal
+description: Propose a bounded AWS verification capability or developer improvement.
+title: "proposal: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Judy grows through evidence-backed behavior envelopes, not operation counts. A proposal should identify the correctness question and the authority needed to answer it.
+  - type: textarea
+    id: question
+    attributes:
+      label: Correctness question
+      description: What should an IaC author or engine implementer be able to prove?
+    validations:
+      required: true
+  - type: textarea
+    id: envelope
+    attributes:
+      label: Proposed behavior envelope
+      description: Name the AWS service, operations, protocol, lifecycle, faults or drift, cleanup, and explicit exclusions.
+    validations:
+      required: true
+  - type: textarea
+    id: authority
+    attributes:
+      label: Sources of truth
+      description: Identify pinned Smithy models, AWS documentation, SDK projections, or bounded external calibration evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Verification evidence
+      description: Explain what observations, negative cases, recovery checks, and human output would make the result trustworthy.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and deferrals
+      description: What smaller solution was considered, and what should remain outside the first slice?

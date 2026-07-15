@@ -1,0 +1,31 @@
+[package]
+name = "judy"
+description = "AWS verification, testing, and emulation engine for IaC"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+readme = "../../README.md"
+keywords = ["verification", "testing", "janet", "fault-injection"]
+categories = ["development-tools::testing"]
+
+[dependencies]
+blake3.workspace = true
+clap.workspace = true
+http.workspace = true
+judy-core = { version = "=0.1.0", path = "../judy-core" }
+judy-aws = { version = "=0.1.0", path = "../judy-aws" }
+judy-praxis = { version = "=0.1.0", path = "../judy-praxis" }
+judy-schema = { version = "=0.1.0", path = "../judy-schema" }
+judy-store = { version = "=0.1.0", path = "../judy-store" }
+judy-vm = { version = "=0.1.0", path = "../judy-vm" }
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

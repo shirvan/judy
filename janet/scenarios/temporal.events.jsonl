@@ -1,0 +1,3 @@
+{"schemaVersion": 1,"sequence":1,"logicalTime":0,"source":"reference","subject":"resource/demo","name":"commit","data":{}}
+{"schemaVersion": 1,"sequence":2,"logicalTime":1,"source":"reference","subject":"resource/demo","name":"trigger","data":{}}
+{"schemaVersion": 1,"sequence":3,"logicalTime":2,"source":"reference","subject":"resource/demo","name":"ready","data":{}}

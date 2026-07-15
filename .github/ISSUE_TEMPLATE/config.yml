@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/shirvan/judy/security/policy
+    about: Do not disclose a suspected vulnerability in a public issue.
+  - name: Development and review standards
+    url: https://github.com/shirvan/judy/blob/main/docs/DEVELOPMENT.md
+    about: Read Judy's code, documentation, and verification expectations before proposing a change.

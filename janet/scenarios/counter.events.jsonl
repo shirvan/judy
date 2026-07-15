@@ -1,0 +1,3 @@
+{"schemaVersion": 1,"sequence":1,"logicalTime":1,"source":"scheduler","subject":"job/demo","name":"job.accepted","data":{"owner":"alice"}}
+{"schemaVersion": 1,"sequence":2,"logicalTime":2,"source":"judy.aws","subject":"s3.bucket.demo","name":"aws.operation.committed","phase":"afterCommit","attempt":1,"data":{"service":"s3","operation":"CreateBucket"}}
+{"schemaVersion": 1,"sequence":3,"logicalTime":3,"source":"worker","subject":"job/demo","name":"job.completed","data":{"result":"ok"}}

@@ -1,0 +1,24 @@
+[package]
+name = "judy-vm"
+description = "Restricted Janet runtime for Judy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+readme = "../../README.md"
+keywords = ["verification", "testing", "janet", "fault-injection"]
+categories = ["development-tools::testing"]
+
+[dependencies]
+blake3.workspace = true
+janetrs.workspace = true
+judy-schema = { version = "=0.1.0", path = "../judy-schema" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,54 @@
+[workspace]
+members = ["crates/judy-vm", "crates/judy-schema", "crates/judy-core", "crates/judy-store", "crates/judy-aws", "crates/judy-praxis", "crates/judy"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96.1"
+license = "Apache-2.0"
+authors = ["Judy contributors"]
+repository = "https://github.com/shirvan/judy"
+publish = false
+
+[workspace.dependencies]
+blake3 = "=1.8.2"
+bytes = "=1.11.1"
+clap = { version = "=4.6.1", features = ["derive"] }
+http = "=1.3.1"
+http-body-util = "=0.1.3"
+hyper = { version = "=1.6.0", features = ["client", "http1", "server"] }
+hyper-util = { version = "=0.1.11", features = ["client-legacy", "http1", "tokio"] }
+janetrs = { version = "=0.8.0", default-features = false, features = ["amalgation", "std", "unicode"] }
+quick-xml = { version = "=0.41.0", features = ["serialize"] }
+rusqlite = { version = "=0.37.0", features = ["bundled"] }
+serde = { version = "=1.0.219", features = ["derive"] }
+serde_json = "=1.0.140"
+thiserror = "=2.0.12"
+tokio = { version = "=1.44.2", features = ["io-std", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+
+[workspace.lints.rust]
+deprecated_safe = { level = "deny", priority = -1 }
+future_incompatible = { level = "deny", priority = -1 }
+keyword_idents = { level = "deny", priority = -1 }
+missing_debug_implementations = "warn"
+nonstandard_style = { level = "deny", priority = -1 }
+rust_2018_idioms = { level = "deny", priority = -1 }
+rust_2024_compatibility = { level = "deny", priority = -1 }
+unsafe_code = "warn"
+unused = { level = "deny", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+unwrap_used = "deny"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "debuginfo"

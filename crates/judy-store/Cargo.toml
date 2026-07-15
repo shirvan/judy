@@ -1,0 +1,24 @@
+[package]
+name = "judy-store"
+description = "Crash-safe durable run storage for Judy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+readme = "../../README.md"
+keywords = ["verification", "testing", "sqlite", "recovery"]
+categories = ["development-tools::testing", "database"]
+
+[dependencies]
+blake3.workspace = true
+judy-core = { version = "=0.1.0", path = "../judy-core" }
+judy-schema = { version = "=0.1.0", path = "../judy-schema" }
+rusqlite.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

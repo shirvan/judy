@@ -1,0 +1,53 @@
+name: Bug report
+description: Report reproducible incorrect behavior in Judy's declared envelope.
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Judy is experimental. Please report what the declared test was, what Judy observed, and what should have happened. Security issues must follow the private process in the security policy.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed behavior
+      description: Include the command, exit status, and the smallest useful output or report excerpt.
+      placeholder: Judy reported ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: State the AWS, scenario, recovery, or reporting contract that was expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Provide a minimal scenario, event tape, or public command. Remove credentials and sensitive infrastructure data.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Judy version or revision
+      description: Paste `judy version` output or the exact Git revision.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: Ubuntu 24.04, aarch64 macOS, container image, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Declared verification scope
+      description: Name the service, operations, SUT adapter, faults, and any capability limits involved.
+    validations:
+      required: true
